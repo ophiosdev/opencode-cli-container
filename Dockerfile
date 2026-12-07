@@ -166,11 +166,6 @@ bun install -g --trust "@opencode/cli@${OPENCODE_VERSION}" || exit 1
 ) || exit 1
 
 ###
-# Gemini plugin
-#
-bun install -g 'opencode-gemini-auth@latest' || exit 1
-
-###
 # engram
 #
 engram_resolved_version=$(resolve_github_latest_version "Gentleman-Programming/engram" "${ENGRAM_VERSION}") || exit 1
@@ -361,7 +356,6 @@ cat >"${OPENCODE_CONFIG_DIR}/opencode.json" <<-EOF
     "/etc/opencode/AGENTS.md"
   ],
   "plugins": [
-    "file:///usr/local/bun/install/global/node_modules/opencode-gemini-auth",
     "-opencode.plan"
   ],
   "mcp": {
@@ -425,7 +419,6 @@ RUN mkdir -p /usr/local/share/llm-proxy \
   && update-ca-certificates
 
 COPY --chmod=0555 scripts/entrypoint.sh /entrypoint.sh
-COPY --chmod=0555 scripts/convert-gemini.auth.ts /usr/local/bin/convert-gemini.auth.ts
 
 # hadolint ignore=DL3066
 USER bun:bun
