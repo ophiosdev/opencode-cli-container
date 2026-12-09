@@ -7,11 +7,11 @@
     ".": "./src/index.ts"
   },
   "peerDependencies": {
-    "@opencode/plugin": "2.2.3",
+    "@opencode/plugin": "2.5.1",
     "effect": "4.1.6"
   },
   "devDependencies": {
-    "@opencode/plugin": "2.2.3",
+    "@opencode/plugin": "2.5.1",
     "effect": "4.1.6"
   },
   "scripts": {
