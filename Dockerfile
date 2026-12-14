@@ -49,7 +49,8 @@ apt-get install -y --no-install-recommends \
     libfreetype6 \
     libpng16-16t64 \
     fontconfig \
-    fonts-dejavu-core
+    fonts-dejavu-core \
+    tini
 
 rm -rf /var/lib/apt/lists/* /var/cache/apt
 
