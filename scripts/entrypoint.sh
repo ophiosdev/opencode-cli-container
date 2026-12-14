@@ -79,4 +79,4 @@ else
   unset _llm_proxy_pid _llm_proxy_port _i _llm_proxy_off
 fi
 
-exec /usr/local/bin/opencode "$@"
+exec /usr/bin/tini -- /usr/local/bin/opencode "$@"
