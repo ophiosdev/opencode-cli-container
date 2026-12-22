@@ -204,8 +204,9 @@ curl -fsSL "https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/hooks
 ##
 # skills (Rust skills-cli; replaces the TypeScript skills npm package)
 #
-skills_cli_dir=/usr/local/bin
+skills_cli_dir=/usr/local/share/skills-cli
 MISE_MINIMUM_RELEASE_AGE=0s mise install-into -y "github:ophiosdev/skills-cli@${SKILLS_CLI_VERSION}" "${skills_cli_dir}" || exit 1
+ln -s "${skills_cli_dir}/skills" /usr/local/bin/skills || exit 1
 skills --version || exit 1
 
 ###
