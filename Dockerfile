@@ -111,6 +111,7 @@ ARG AZURE_FOUNDRY_PROVIDER_VERSION=latest
 ARG PONYTAIL_VERSION=latest
 ARG ENGRAM_VERSION=latest
 ARG GRAPHIFY_VERSION=latest
+ARG SKILLS_CLI_VERSION=latest
 ARG OPENCODE_BUILD_DIR=/usr/local/share/opencode-build
 ARG OPENCODE_CONFIG_DIR=/etc/opencode
 
@@ -201,8 +202,11 @@ curl -fsSL "https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/hooks
 || exit 1
 
 ##
-# vercel/skills
-bun install -g --trust skills@latest
+# skills (Rust skills-cli; replaces the TypeScript skills npm package)
+#
+skills_cli_dir=/usr/local/bin
+MISE_MINIMUM_RELEASE_AGE=0s mise install-into -y "github:ophiosdev/skills-cli@${SKILLS_CLI_VERSION}" "${skills_cli_dir}" || exit 1
+skills --version || exit 1
 
 ###
 # caveman
